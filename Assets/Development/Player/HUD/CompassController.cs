@@ -16,6 +16,7 @@ public class CompassController : MonoBehaviour
     [SerializeField] private MapIcon[] worldTargets;
     [SerializeField] private float compassRadius = 50f;
     [SerializeField] private GameObject iconPrefab;
+    [SerializeField] private RectTransform compassMarkerContainer;
     bool spawned;
     Camera mapCamRef;
     //[SerializeField] private Transform questTarget;
@@ -68,7 +69,7 @@ public class CompassController : MonoBehaviour
         foreach (var obj in worldTargets)
         {
             var sprite = obj.GetComponent<MapIcon>().GetCurrentSprite();
-            var spawnedIcon = Instantiate(iconPrefab,hudController.transform);
+            var spawnedIcon = Instantiate(iconPrefab,compassMarkerContainer);
             var comp = spawnedIcon.GetComponent<RectTransform>();
             mapMarkers.Add(comp);
             await Task.Delay(300);
