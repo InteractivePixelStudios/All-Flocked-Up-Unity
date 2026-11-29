@@ -3,14 +3,21 @@ using UnityEngine.InputSystem; // only needed temporarily
 using Unity.Cinemachine;
 using UnityEngine.Serialization;
 using Unity.VisualScripting;
+using Steamworks;
+using System.Collections;
 
 
 public class ScreenshotCameraController : MonoBehaviour
 {
+    
+    public static event System.Action PhotoTaken;
+
     [Header("Prefab components (assign via inspector)")]
     [SerializeField] private PlayerStateController psc;
     [SerializeField] private Transform camAnchorFront;
     [SerializeField] private Transform camAnchorBack;
+
+    
 
     [SerializeField] private CinemachineCamera photoCamFront;
     [SerializeField] private CinemachineCamera photoCamSelfie;
@@ -39,11 +46,17 @@ public class ScreenshotCameraController : MonoBehaviour
     //internal variables
     [Header("internal variables")]
     [SerializeField] bool isSelfie = false;
+
+    private bool isCapturing; //toggling ui during photo take, also reduce spam 
     private float pitch = 0f;
     private float yaw = 0f;
     [SerializeField] private float orientSpeed = 50f;
     [SerializeField] private float pitchLimit = 45f;
     [SerializeField] private float yawLimit = 60f;
+
+    private float frontDefaultFov;
+    private float selfieDefaultFov;
+
 
     //input actions
     private InputActionMap playerMap;
@@ -106,6 +119,15 @@ public class ScreenshotCameraController : MonoBehaviour
         snapPhotoAction.performed += OnSnapPhoto;
 
 
+if (photoCamFront == null || photoCamSelfie == null)
+        {
+            Debug.LogError("Start: photo cams not wired in prefab", this);
+        }else
+        {
+        frontDefaultFov = photoCamFront.Lens.FieldOfView;
+        selfieDefaultFov = photoCamSelfie.Lens.FieldOfView;
+        }
+
         photoMap.Disable();
     }
 
@@ -137,7 +159,10 @@ public class ScreenshotCameraController : MonoBehaviour
         FlipCamera();
     }
 
-    private void OnSnapPhoto(InputAction.CallbackContext context) => TakePhoto();
+    private void OnSnapPhoto(InputAction.CallbackContext context)
+    {
+        if (!isCapturing) StartCoroutine(CapturePhoto());
+    }
 
     //todo: OnOrientCamera, OnZoomCamera actions
 
@@ -246,6 +271,8 @@ public class ScreenshotCameraController : MonoBehaviour
         Debug.Log($"flipCameraAction.enabled = {flipCameraAction.enabled}");
         Debug.Log($"flipCameraAction.bindings.Count = {flipCameraAction.bindings.Count}");
 
+        
+       ResetPhotoCam(photoCamFront);     
         photoCamFront.gameObject.SetActive(true);
 
 
@@ -298,10 +325,13 @@ public class ScreenshotCameraController : MonoBehaviour
 
     private void FlipCamera()
     {
+
+
         Debug.Log("FlipCamera fired");
 
         isSelfie = !isSelfie;
 
+         ResetPhotoCam(isSelfie ? photoCamSelfie:photoCamFront);
         /* 
         Transform target = isSelfie ? camAnchorBack : camAnchorFront;
          cam.transform.parent = target;
@@ -313,12 +343,43 @@ public class ScreenshotCameraController : MonoBehaviour
         photoCamSelfie.gameObject.SetActive(isSelfie); //if isSelfie is true, this activates, and vice versa
     }
 
-
-
-
-    private void TakePhoto()
+ private IEnumerator CapturePhoto()
     {
-        //TODO phototaking stuff
+        isCapturing = true;
+        uiHud.ToggleCameraOverlay(false);
+
+        //shit from takephoto. Still need dat file path
+        string folder = System.IO.Path.Combine(Application.persistentDataPath, "Screenshots");
+        System.IO.Directory.CreateDirectory(folder);
+        string timestamp = System.DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss");
+        string fullPath = System.IO.Path.Combine(folder, $"{timestamp}.png");
+            
+        yield return new WaitForEndOfFrame();
+
+        Texture2D shot = ScreenCapture.CaptureScreenshotAsTexture();
+
+        uiHud.ToggleCameraOverlay(true);
+        PhotoTaken?.Invoke();
+
+        int w = shot.width, h = shot.height;
+        byte[] png = shot.EncodeToPNG();
+        Destroy(shot); //texture leak if no do
+
+        System.IO.File.WriteAllBytes(fullPath, png);
+
+        if(SteamManager.Initialized)
+        {
+            SteamScreenshots.AddScreenshotToLibrary(fullPath,null, w, h);
+        }
+
+        isCapturing = false;
+    }
+
+
+   /* private void TakePhoto()
+    {
+
+
         string folder = System.IO.Path.Combine(Application.persistentDataPath, "Screenshots");
         if (!System.IO.Directory.Exists(folder)) //this check is technically redundant, as the CreateDirectory function already safegaurds for this. This is just for our visibility
             System.IO.Directory.CreateDirectory(folder);
@@ -330,7 +391,7 @@ public class ScreenshotCameraController : MonoBehaviour
 
 
         Debug.Log($"Screenshot Saved:{fullPath}");
-    }
+    } */
 
     private void OrientCamera()
     {
@@ -343,7 +404,6 @@ public class ScreenshotCameraController : MonoBehaviour
 
         ActivePhotoCam.transform.localRotation = Quaternion.Euler(-pitch, yaw, 0f);
 
-        //TODO: up/down, left/right, limited axis
     }
 
 
@@ -361,5 +421,14 @@ public class ScreenshotCameraController : MonoBehaviour
         ActivePhotoCam.Lens.FieldOfView = Mathf.Clamp(fov, minFOV, maxFOV);
         //TODO: in/out
     }
+
+    private void ResetPhotoCam(CinemachineCamera c)
+{
+    pitch = 0f;
+    yaw = 0f;
+    c.transform.localRotation = Quaternion.identity;
+    c.Lens.FieldOfView = (c == photoCamSelfie) ? selfieDefaultFov : frontDefaultFov;
+}
+
 
 }
