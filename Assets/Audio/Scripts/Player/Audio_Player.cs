@@ -37,10 +37,14 @@ public class Audio_Player : MonoBehaviour // REMINDER - Clean this damn script u
     {
         audioWizard = AudioWizard.Instance; // Access the singleton instance
     }
-    public void Update()
-    {
+    
+    
+    
+    //removed update since it was empty, just for minor performance
+    //doing it sexy reference style -Jacob
 
-    }
+    private void OnEnable() => ScreenshotCameraController.PhotoTaken += TakePhoto;
+    private void OnDisable() => ScreenshotCameraController.PhotoTaken -= TakePhoto;
 
     private void KillAudioEarly(EventInstance instance)
     {
