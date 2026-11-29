@@ -18,12 +18,14 @@ public class Audio_Player : MonoBehaviour // REMINDER - Clean this damn script u
     [SerializeField] EventReference wingFlapDownEvent; // Assign in Inspector
     [SerializeField] EventReference poopEvent; // Assign in Inspector
     [SerializeField] EventReference splatEvent; // Assign in Inspector
+    [SerializeField] EventReference takePhotoEvent;
 
     [Header("FMOD Instances")] // These may not be needed as class variables.
     private EventInstance footstepInstance;
     private EventInstance wingFlapInstance;
     private EventInstance poopInstance;
     private EventInstance splatInstance;
+    private EventInstance takePhotoInstance;
 
     [SerializeField] LayerMask surfaceDetectionLayers; // Layers to detect surfaces on
     private bool canPlay;
@@ -34,6 +36,10 @@ public class Audio_Player : MonoBehaviour // REMINDER - Clean this damn script u
     public void Start()
     {
         audioWizard = AudioWizard.Instance; // Access the singleton instance
+    }
+    public void Update()
+    {
+
     }
 
     private void KillAudioEarly(EventInstance instance)
@@ -76,5 +82,15 @@ public class Audio_Player : MonoBehaviour // REMINDER - Clean this damn script u
 
         splatInstance.start();
         splatInstance.release();
+    }
+
+    public void TakePhoto()
+    {
+        EventInstance takePhotoInstance = RuntimeManager.CreateInstance(takePhotoEvent);
+
+        takePhotoInstance.start();
+        takePhotoInstance.release();
+
+        Debug.Log("TOOK PHOTO!");
     }
 }

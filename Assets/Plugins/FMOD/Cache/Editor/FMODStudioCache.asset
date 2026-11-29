@@ -343,6 +343,31 @@ MonoBehaviour:
   - Value B
   - Value C
   Exists: 1
+--- !u!114 &-6441590634894453918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/TakePhoto/OneShot
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: OneShot
+  StudioPath: 
+  Min: 0
+  Max: 0
+  Default: 0
+  ID:
+    data1: 1954137077
+    data2: 932969288
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Value A
+  Exists: 1
 --- !u!114 &-6343781107320008344
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -713,7 +738,7 @@ MonoBehaviour:
   Path: Assets/StreamingAssets/FMOD/Banks/Player.bank
   Name: Player
   StudioPath: bank:/Player
-  lastModified: 639309671431680056
+  lastModified: 639315625118992000
   FileSizes: []
   Exists: 1
 --- !u!114 &-4682032281284765521
@@ -1379,13 +1404,14 @@ MonoBehaviour:
   - {fileID: 1993825568702543529}
   - {fileID: 5495074857561268479}
   - {fileID: 6191305776265586193}
+  - {fileID: 3631231840779604092}
   EditorParameters: []
   MasterBanks:
   - {fileID: 5399977135161620194}
   StringsBanks:
   - {fileID: 7192909602320462823}
   cacheVersion: 131858
-  cacheTime: 639309671431964118
+  cacheTime: 639315625118992000
   SerializableEventsDict:
   - key: event:/Ambience/WorldWind
     index: 0
@@ -1435,6 +1461,8 @@ MonoBehaviour:
     index: 22
   - key: event:/Loot/LootLoop
     index: 23
+  - key: event:/Camera/TakePhoto
+    index: 24
 --- !u!114 &73506915100599220
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1848,6 +1876,34 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &3631231840779604092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Camera/TakePhoto
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Camera/TakePhoto
+  Guid:
+    Data1: -1940135949
+    Data2: 1170375870
+    Data3: 752286884
+    Data4: 2113434406
+  Banks:
+  - {fileID: -4730711827226204098}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -6441590634894453918}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &3899528354637898082
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2095,7 +2151,7 @@ MonoBehaviour:
   Path: Assets/StreamingAssets/FMOD/Banks/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639309671430635462
+  lastModified: 639315625118242763
   FileSizes: []
   Exists: 1
 --- !u!114 &5401347304644507822
@@ -2413,10 +2469,10 @@ MonoBehaviour:
   Path: Assets/StreamingAssets/FMOD/Banks/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639309671430660815
+  lastModified: 639315625118252759
   FileSizes:
   - Name: 
-    Value: 2630
+    Value: 2714
   Exists: 1
 --- !u!114 &7419841717107519623
 MonoBehaviour:
