@@ -178,42 +178,7 @@ if (photoCamFront == null || photoCamSelfie == null)
         OrientCamera();
         ZoomCamera();
 
-        /*
-        if (Keyboard.current.pKey.wasPressedThisFrame) //temporary for test, replace it later with input action
-        {
-            //if in photomode, leave photomode
-            if (psc.CurrentState == PlayerState.PhotoMode)
-            {
-
-
-                EndPhotoMode();
-                Debug.Log("P pressed");
-            }
-
-     
-
-            /*commented out for inputaction testing
-            //if in ground mode (not flying) enter photomode
-           else if (psc.CurrentState == PlayerState.GroundMove)
-            {
-                StartPhotoMode();
-            } 
-        }
-        */
-
-        /* commented out for inputaction testing
-
-         if (psc.CurrentState == PlayerState.PhotoMode)
-           {
-               Debug.Log("in photo mode, waiting for space");
-               //change this later as well for inputAction system
-
-               if (Keyboard.current.spaceKey.wasPressedThisFrame)
-               {
-                   Debug.Log("space pressed, flipping");
-                   FlipCamera();
-               }
-           } */
+   
     }
 
 
@@ -255,34 +220,12 @@ if (photoCamFront == null || photoCamSelfie == null)
 
         //all clear, go go go
         psc.EnterPhotoMode(); Debug.Log("Photo Mode Entered");
+        psc.SwitchToPhotoModeMap();
 
-
-        /*
-            if (cameraCollider)
-            { Debug.Log("Main Camera Collider Component disabled by Photo Mode"); cameraCollider.enabled = false;}
-            if (cinemachineBrain)
-           { Debug.Log("Main Camera CinemachineBrain Component disabled by Photo Mode"); cinemachineBrain.enabled = false;}
-         */
-
-        //--NEEDS REFACTORING TO USE PLAYER STATE CONTROLLER AS SINGLE SOURCE OF TRUTH -- swap the active input action map --NEEDS REFACTORING --
-        playerMap.Disable();
-        photoMap.Enable();
-        Debug.Log($"After Enable — photoMap.enabled = {photoMap.enabled}");
-        Debug.Log($"flipCameraAction.enabled = {flipCameraAction.enabled}");
-        Debug.Log($"flipCameraAction.bindings.Count = {flipCameraAction.bindings.Count}");
 
         
        ResetPhotoCam(photoCamFront);     
         photoCamFront.gameObject.SetActive(true);
-
-
-        //move cam to anchor
-        /*
-        cam.transform.parent = camAnchorFront;
-       cam.transform.localPosition = Vector3.zero;
-        cam.transform.localRotation = Quaternion.identity; */
-
-
 
         uiHud.ToggleMainHUD(false);
         uiHud.ToggleCameraOverlay(true);
@@ -291,6 +234,7 @@ if (photoCamFront == null || photoCamSelfie == null)
     private void EndPhotoMode()
     {
         psc.ExitPhotoMode();
+        psc.SwitchToPlayerMap();
         Debug.Log("Photo Mode Exited");
 
         photoCamFront.gameObject.SetActive(false); //turns em both off and brain returns to gameplay cam
@@ -308,8 +252,6 @@ if (photoCamFront == null || photoCamSelfie == null)
          */
 
         //swap the active input action map back
-        playerMap.Enable();
-        photoMap.Disable();
 
         //reset to normal camera control
         // cam.transform.parent = null;
@@ -327,7 +269,7 @@ if (photoCamFront == null || photoCamSelfie == null)
     {
 
 
-        Debug.Log("FlipCamera fired");
+   //     Debug.Log("FlipCamera fired");
 
         isSelfie = !isSelfie;
 
@@ -415,7 +357,7 @@ if (photoCamFront == null || photoCamSelfie == null)
     {
         float z = zoomAction.ReadValue<float>();
         if (z == 0f) return;
-        Debug.Log($"zoom raw: {z}");
+//        Debug.Log($"zoom raw: {z}");
 
         float fov = ActivePhotoCam.Lens.FieldOfView - z * zoomSpeed * Time.unscaledDeltaTime;
         ActivePhotoCam.Lens.FieldOfView = Mathf.Clamp(fov, minFOV, maxFOV);
