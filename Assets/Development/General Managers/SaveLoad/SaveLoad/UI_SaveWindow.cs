@@ -121,6 +121,7 @@ public class UI_SaveWindow : MonoBehaviour
             pendingSlot.CallLoad();
         }
         confirmWindow.SetActive(false);
+        QuitGame();
     }
 
     public async void DestroyWindow()

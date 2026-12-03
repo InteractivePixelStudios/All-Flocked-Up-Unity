@@ -48,6 +48,10 @@ public class UI_HudController : Singleton<UI_HudController>
     bool isToDoOpen;
     [SerializeField] private GameObject toDoEntry;
     [SerializeField] private List<GameObject> entryList = new();
+    [SerializeField] private GameObject hitCounter;
+    [SerializeField] private int hitCount;
+    [SerializeField] private TextMeshProUGUI hitText;
+    [SerializeField] private TextMeshProUGUI hitWordText;
 
     void Start()
     {
@@ -264,5 +268,14 @@ public class UI_HudController : Singleton<UI_HudController>
             mainPanel.SetActive(true);
         }
         else mainPanel.SetActive(false);
+    }
+
+    public void AddToCounter()
+    {
+        hitCount++;
+        hitText.SetText(hitCount.ToString());
+        if(hitCount == 0) { hitWordText.SetText("Hits"); }
+        if(hitCount == 1) { hitWordText.SetText("Hit"); }
+        if(hitCount == 2) { hitWordText.SetText("Hits"); }
     }
 }

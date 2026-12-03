@@ -24,7 +24,7 @@ public class UI_PauseMenu : MonoBehaviour
         continueButton.onClick.AddListener(Unpause);
         settingsButton.onClick.AddListener(OnSettingsOpen);
         controlsButton.onClick.AddListener(OnControlsOpen);
-        saveQuitButton.onClick.AddListener(OnQuit);
+        saveQuitButton.onClick.AddListener(OnSaveAndQuit);
         EventSystem.current.SetSelectedGameObject(continueButton.gameObject);
         settingsCanvas.GetComponent<UI_SettingsMenu>().parent = this.gameObject;
     }
