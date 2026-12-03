@@ -118,6 +118,7 @@ public class PoopProjectile : MonoBehaviour
         SpawnPoopDecal(transform.position,hit);
         source?.HandleHitEffects(poopType, collision.contacts[0].point); // Trigger hit effects
         AudioWizard.Instance.PlayOneshotSound(splatSFX, transform.position);
+        UI_HudController.Instance.AddToCounter();
         var poopable = obj.GetComponentInParent<PoopableObject>();
         if (poopable != null)
         {

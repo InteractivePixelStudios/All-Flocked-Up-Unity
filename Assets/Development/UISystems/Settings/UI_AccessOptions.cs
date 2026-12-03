@@ -6,7 +6,6 @@ using UnityEngine.UI;
 using System.Collections.Generic;
 using UnityEngine.EventSystems;
 using UnityEngine.Localization.Settings;
-using UnityEditor.AddressableAssets.BuildReportVisualizer;
 
 public class UI_AccessOptions : UI_SettingsMenu
 {
